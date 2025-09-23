@@ -59,6 +59,18 @@
             cursor: pointer;
         }
         
+        /* Thêm toggle button trong content-header cho mobile */
+        .mobile-toggle-btn {
+            display: none;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
         .sidebar-header h1 {
             font-size: 1.4rem;
             margin-bottom: 8px;
@@ -186,6 +198,7 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 15px;
+            position: relative; /* Để đặt toggle */
         }
         
         .header-title {
@@ -313,15 +326,17 @@
             border-right: 1px solid rgba(255,255,255,0.1);
         }
         
-        .results-table th:nth-child(1) { width: 3%; }
-        .results-table th:nth-child(2) { width: 6%; }
-        .results-table th:nth-child(3) { width: 32%; }
-        .results-table th:nth-child(4) { width: 8%; }
-        .results-table th:nth-child(5) { width: 10%; }
-        .results-table th:nth-child(6) { width: 8%; }
-        .results-table th:nth-child(7) { width: 10%; }
-        .results-table th:nth-child(8) { width: 8%; }
-        .results-table th:nth-child(9) { width: 12%; }
+        /* Screen styles for results-table */
+        .results-table th:nth-child(1) { width: 4%; } /* STT */
+        .results-table th:nth-child(2) { width: 6%; } /* RTG */
+        .results-table th:nth-child(3) { width: 30%; } /* Nội dung công việc */
+        .results-table th:nth-child(4) { width: 8%; } /* Phương pháp */
+        .results-table th:nth-child(5) { width: 10%; } /* Biện pháp kt */
+        .results-table th:nth-child(6) { width: 8%; } /* Định mức */
+        .results-table th:nth-child(7) { width: 10%; } /* Thời gian */
+        .results-table th:nth-child(8) { width: 10%; } /* Nhân sự */
+        .results-table th:nth-child(9) { width: 6%; } /* Cập nhật thông số */
+        .results-table th:nth-child(10) { width: 18%; } /* Ghi chú */
         
         .results-table td {
             padding: 10px 8px;
@@ -336,12 +351,14 @@
         
         .results-table td:nth-child(1) { text-align: center; font-weight: 600; color: #495057; }
         .results-table td:nth-child(2) { text-align: center; font-weight: 700; color: #2c3e50; }
-        .results-table td:nth-child(4) { text-align: center; }
-        .results-table td:nth-child(5) { text-align: center; font-weight: 600; color: #495057; }
-        .results-table td:nth-child(6) { text-align: center; font-size: 0.7rem; color: #6c757d; }
+        .results-table td:nth-child(3) { text-align: left; }
+        .results-table td:nth-child(4) { text-align: center; font-weight: 600; color: #495057; }
+        .results-table td:nth-child(5) { text-align: center; font-size: 0.7rem; color: #6c757d; }
+        .results-table td:nth-child(6) { text-align: center; font-size: 0.7rem; color: #6c757d; font-style: italic; }
         .results-table td:nth-child(7) { text-align: center; }
-        .results-table td:nth-child(8) { text-align: center; font-size: 0.7rem; color: #6c757d; font-style: italic; }
-        .results-table td:nth-child(9) { font-size: 0.8rem; color: #6c757d; font-style: italic; }
+        .results-table td:nth-child(8) { text-align: center; }
+        .results-table td:nth-child(9) { text-align: center; }
+        .results-table td:nth-child(10) { text-align: center; font-size: 0.8rem; color: #6c757d; font-style: italic; }
         
         .cluster-header td {
             background: linear-gradient(135deg, #4379af, #1c4e80) !important;
@@ -391,36 +408,6 @@
             font-size: 0.7rem;
             color: #495057;
             display: inline-block;
-        }
-        
-        .signature-section {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-top: 40px;
-            padding-top: 30px;
-            border-top: 2px solid #ecf0f1;
-        }
-        
-        .signature-box {
-            text-align: center;
-            padding: 25px;
-            border: 2px dashed #bdc3c7;
-            border-radius: 10px;
-            background: #fafbfc;
-        }
-        
-        .signature-box h3 {
-            margin-bottom: 20px;
-            color: #2c3e50;
-            font-size: 1rem;
-        }
-        
-        .signature-line {
-            border-bottom: 2px solid #34495e;
-            width: 180px;
-            margin: 20px auto;
-            height: 40px;
         }
         
         .no-results {
@@ -507,6 +494,7 @@
             bottom: 0;
             background: rgba(0,0,0,0.5);
             z-index: 99;
+            transition: opacity 0.3s ease; /* Thêm animation */
         }
 
         /* Print Report Header - Only visible when printing */
@@ -540,8 +528,12 @@
         @media (max-width: 992px) {
             .sidebar {
                 position: fixed;
-                left: -320px;
-                height: 100%;
+                left: -100%; /* Thay đổi thành -100% để full slide */
+                top: 0;
+                height: 100vh;
+                width: 100%; /* Full width khi active */
+                z-index: 101;
+                transition: left 0.3s ease;
             }
             
             .sidebar.active {
@@ -549,19 +541,20 @@
             }
             
             .sidebar-toggle {
-                display: block;
+                display: none; /* Ẩn toggle trong sidebar vì đã có ở header */
+            }
+            
+            .mobile-toggle-btn {
+                display: block; /* Hiển thị toggle ở header */
             }
             
             .mobile-overlay.active {
                 display: block;
+                opacity: 1;
             }
             
             .content-area {
                 width: 100%;
-            }
-            
-            .signature-section {
-                grid-template-columns: 1fr;
             }
         }
         
@@ -569,6 +562,7 @@
             .content-header {
                 flex-direction: column;
                 align-items: flex-start;
+                padding: 15px;
             }
             
             .header-title {
@@ -577,15 +571,24 @@
             
             .search-box {
                 width: 100%;
+                order: 3; /* Đẩy search xuống dưới */
             }
             
             .search-box input {
                 width: 100%;
+                font-size: 1rem;
+            }
+            
+            .mobile-toggle-btn {
+                position: absolute;
+                top: 15px;
+                right: 15px;
             }
             
             .results-controls {
                 flex-direction: column;
                 align-items: flex-start;
+                padding: 10px 15px;
             }
             
             .pagination {
@@ -601,12 +604,42 @@
             .button-group {
                 flex-direction: row;
                 flex-wrap: wrap;
+                gap: 8px;
             }
             
             .btn {
                 width: auto;
                 flex: 1;
-                min-width: 120px;
+                min-width: 100px;
+                padding: 10px;
+                font-size: 0.8rem;
+            }
+            
+            /* Giảm padding cho filter trên mobile */
+            .filter-section {
+                padding: 15px 15px;
+            }
+            
+            .filter-group {
+                margin-bottom: 15px;
+            }
+            
+            .filter-group label {
+                font-size: 0.85rem;
+            }
+            
+            .filter-group select,
+            .filter-group input {
+                padding: 8px 10px;
+                font-size: 0.85rem;
+            }
+            
+            .date-range {
+                flex-direction: column;
+            }
+            
+            .date-range input {
+                margin-bottom: 5px;
             }
         }
         
@@ -619,13 +652,26 @@
                 padding: 10px;
             }
             
-            .date-range {
-                flex-direction: column;
+            .sidebar-header {
+                padding: 15px 10px;
             }
             
-            .filter-group select,
-            .filter-group input {
-                padding: 8px 10px;
+            .sidebar-header h1 {
+                font-size: 1.2rem;
+            }
+            
+            /* Tối ưu cho smartphone nhỏ */
+            @media (max-width: 480px) {
+                .btn {
+                    min-width: 80px;
+                    font-size: 0.75rem;
+                }
+                
+                .filter-group select,
+                .filter-group input {
+                    font-size: 0.8rem;
+                    padding: 6px 8px;
+                }
             }
         }
         
@@ -746,19 +792,21 @@
                 font-size: 9pt;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
-                color-adjust: exact;
                 vertical-align: middle;
                 page-break-inside: avoid;
             }
             
-            .results-table th:nth-child(1) { width: 5%; }
-            .results-table th:nth-child(2) { width: 8%; }
-            .results-table th:nth-child(3) { width: 35%; }
-            .results-table th:nth-child(4) { width: 10%; }
-            .results-table th:nth-child(5) { width: 12%; }
-            .results-table th:nth-child(6) { width: 8%; }
-            .results-table th:nth-child(7) { width: 12%; }
-            .results-table th:nth-child(8) { width: 10%; }
+            /* Screen styles for results-table */
+            .results-table th:nth-child(1) { width: 4%; } /* STT */
+            .results-table th:nth-child(2) { width: 6%; } /* RTG */
+            .results-table th:nth-child(3) { width: 28%; } /* Nội dung công việc */
+            .results-table th:nth-child(4) { width: 8%; } /* Phương pháp */
+            .results-table th:nth-child(5) { width: 10%; } /* Biện pháp kt */
+            .results-table th:nth-child(6) { width: 8%; } /* Định mức */
+            .results-table th:nth-child(7) { width: 10%; } /* Thời gian */
+            .results-table th:nth-child(8) { width: 10%; } /* Nhân sự */
+            .results-table th:nth-child(9) { width: 6%; } /* Cập nhật thông số */
+            .results-table th:nth-child(10) { width: 20%; } /* Ghi chú */
             
             .results-table td {
                 border: 1px solid #000 !important;
@@ -779,7 +827,7 @@
                 padding: 8px !important;
                 border: 2px solid #000 !important;
                 -webkit-print-color-adjust: exact;
-                color-adjust: exact;
+                print-color-adjust: exact;
                 page-break-after: avoid;
             }
             
@@ -792,7 +840,7 @@
                 padding: 6px 8px !important;
                 border: 1px solid #000 !important;
                 -webkit-print-color-adjust: exact;
-                color-adjust: exact;
+                print-color-adjust: exact;
                 page-break-after: avoid;
             }
             
@@ -800,13 +848,13 @@
                 background-color: white !important;
                 color: #000 !important;
                 -webkit-print-color-adjust: exact;
-                color-adjust: exact;
+                print-color-adjust: exact;
             }
             
             .data-row:nth-child(even) td {
                 background-color: #f9f9f9 !important;
                 -webkit-print-color-adjust: exact;
-                color-adjust: exact;
+                print-color-adjust: exact;
             }
             
             .tag-phuongphap, .tag-nhansu {
@@ -817,71 +865,7 @@
                 font-weight: bold !important;
                 color: #000 !important;
                 -webkit-print-color-adjust: exact;
-                color-adjust: exact;
-            }
-            
-            .signature-section {
-                margin-top: 40px;
-                padding-top: 20px;
-                border-top: 2px solid #000;
-                display: flex;
-                justify-content: space-between;
-                align-items: stretch;
-                page-break-inside: avoid;
-                grid-template-columns: none;
-                width: 100%;
-                gap: 20px;
-            }
-            
-            .signature-box {
-                border: 2px solid #000;
-                border-radius: 0;
-                background: white;
-                width: 48%;
-                min-height: 150px;
-                padding: 0;
-                position: relative;
-                display: flex;
-                flex-direction: column;
-            }
-            
-            .signature-box h3 {
-                color: #000;
-                font-size: 10pt;
-                font-weight: bold;
-                text-transform: uppercase;
-                line-height: 1.2;
-                text-align: center;
-                margin: 0;
-                padding: 8px 5px;
-                border-bottom: 1px solid #000;
-                background: white;
-            }
-            
-            .signature-content {
-                flex: 1;
-                padding: 15px;
-                display: flex;
-                flex-direction: column;
-                justify-content: flex-end;
-                text-align: center;
-                min-height: 80px;
-            }
-            
-            .signature-line {
-                border-bottom: 1px solid #000;
-                width: 180px;
-                margin: 20px auto 8px auto;
-                height: 1px;
-            }
-            
-            .signature-name {
-                font-size: 8pt;
-                margin-top: 5px;
-                font-weight: normal;
-                font-style: italic;
-                color: #000;
-                line-height: 1.3;
+                print-color-adjust: exact;
             }
             
             /* Page break controls */
@@ -1101,6 +1085,9 @@
         
         <div class="content-area">
             <div class="content-header">
+                <button class="mobile-toggle-btn" id="mobileToggleBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
                 <div class="header-title">
                     <h2>Kết quả tìm kiếm</h2>
                     <div class="subtitle">Dữ liệu kiểm tra thiết bị RTG</div>
@@ -1148,29 +1135,13 @@
                                     <th>Định mức</th>
                                     <th>Thời gian</th>
                                     <th>Nhân sự</th>
+                                    <th>Cập nhật thông số</th>
                                     <th>Ghi chú</th>
                                 </tr>
                             </thead>
                             <tbody id="tableBody">
                             </tbody>
                         </table>
-                        
-                        <div class="signature-section" style="display: none;" id="signatureSection">
-                            <div class="signature-box">
-                                <h3>Người lập báo cáo</h3>
-                                <div class="signature-content">
-                                    <div class="signature-line"></div>
-                                    <div class="signature-name">(Ký tên và ghi rõ họ tên)</div>
-                                </div>
-                            </div>
-                            <div class="signature-box">
-                                <h3>Phòng kỹ thuật duyệt</h3>
-                                <div class="signature-content">
-                                    <div class="signature-line"></div>
-                                    <div class="signature-name">(Ký tên, đóng dấu)</div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -1215,6 +1186,7 @@
         // DOM Elements
         const sidebar = document.getElementById('sidebar');
         const sidebarToggle = document.getElementById('sidebarToggle');
+        const mobileToggleBtn = document.getElementById('mobileToggleBtn');
         const mobileOverlay = document.getElementById('mobileOverlay');
         const searchInput = document.getElementById('searchInput');
 
@@ -1228,8 +1200,9 @@
         // Set up event listeners
         function initializeEventListeners() {
             document.getElementById('cumcocau').addEventListener('change', handleCumCocauChange);
-            sidebarToggle.addEventListener('click', toggleSidebar);
-            mobileOverlay.addEventListener('click', toggleSidebar);
+            if (sidebarToggle) sidebarToggle.addEventListener('click', toggleSidebar);
+            if (mobileToggleBtn) mobileToggleBtn.addEventListener('click', toggleSidebar);
+            mobileOverlay.addEventListener('click', closeSidebarIfMobile);
             searchInput.addEventListener('keypress', function(e) {
                 if (e.key === 'Enter') {
                     quickSearch();
@@ -1259,7 +1232,31 @@
         function toggleSidebar() {
             sidebar.classList.toggle('active');
             mobileOverlay.classList.toggle('active');
+            
+            if (sidebar.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
         }
+
+        // Close sidebar if mobile (new function)
+        function closeSidebarIfMobile() {
+            if (window.innerWidth <= 992) { // Mobile mode
+                sidebar.classList.remove('active');
+                mobileOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Tự động đóng sidebar khi resize lớn hơn mobile
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 992) {
+                sidebar.classList.remove('active');
+                mobileOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
 
         // Set up default date values
         function setupDefaultDates() {
@@ -1338,7 +1335,7 @@
             return result;
         }
 
-        // Filter data based on selected criteria
+        // Filter data based on selected criteria (edited: auto-close sidebar on mobile)
         function filterData() {
             if (!sheetData || sheetData.length === 0) {
                 showToast('Dữ liệu chưa được tải đầy đủ, vui lòng chờ.', true);
@@ -1383,6 +1380,9 @@
             searchInput.value = '';
             currentPage = 1;
             displayResults(filteredData);
+
+            // Auto-close sidebar on mobile after filtering
+            closeSidebarIfMobile();
         }
 
         // Quick search function
@@ -1405,7 +1405,7 @@
             displayResults(searchedData);
         }
 
-        // Display results with pagination
+        // Display results with pagination (edited: removed signature display)
         function displayResults(data) {
             const resultsSection = document.getElementById('results');
             const noResults = document.getElementById('noResults');
@@ -1413,7 +1413,6 @@
             const tableBody = document.getElementById('tableBody');
             const resultsInfo = document.getElementById('resultsInfo');
             const paginationElement = document.getElementById('pagination');
-            const signatureSection = document.getElementById('signatureSection');
 
             resultsSection.style.display = 'block';
             resultsSection.classList.add('animate-fade-in');
@@ -1426,7 +1425,6 @@
                     <small style="margin-top: 10px; opacity: 0.7;">Vui lòng thử điều chỉnh các tiêu chí lọc</small>
                 `;
                 resultsTable.style.display = 'none';
-                signatureSection.style.display = 'none';
                 resultsInfo.textContent = 'Hiển thị 0 kết quả';
                 paginationElement.innerHTML = '';
                 return;
@@ -1434,7 +1432,6 @@
 
             noResults.style.display = 'none';
             resultsTable.style.display = 'table';
-            signatureSection.style.display = 'grid';
 
             // Calculate pagination
             const totalPages = Math.ceil(data.length / ITEMS_PER_PAGE);
@@ -1515,7 +1512,7 @@
                 const clusterHeaderRow = document.createElement('tr');
                 clusterHeaderRow.className = 'cluster-header';
                 clusterHeaderRow.innerHTML = `
-                    <td colspan="9">${cluster.clusterName}</td>
+                    <td colspan="10">${cluster.clusterName}</td>
                 `;
                 tableBody.appendChild(clusterHeaderRow);
 
@@ -1524,7 +1521,7 @@
                         const positionHeaderRow = document.createElement('tr');
                         positionHeaderRow.className = 'position-header';
                         positionHeaderRow.innerHTML = `
-                            <td colspan="9">${position.positionName}</td>
+                            <td colspan="10">${position.positionName}</td>
                         `;
                         tableBody.appendChild(positionHeaderRow);
                     }
@@ -1542,6 +1539,7 @@
                             <td>${item['Định mức'] || ''}</td>
                             <td>${item['Thời gian'] || ''}</td>
                             <td><span class="tag-nhansu">${item['Nhân sự'] || ''}</span></td>
+                            <td>${item['Cập nhật thông số'] || ''}</td>
                             <td>${item['Ghi chú'] || ''}</td>
                         `;
                         tableBody.appendChild(row);
@@ -1551,7 +1549,7 @@
             });
         }
 
-        // Clear all filters
+        // Clear all filters (optional: also auto-close on mobile)
         function clearFilters() {
             document.getElementById('rtg').value = '';
             document.getElementById('cumcocau').value = '';
@@ -1579,6 +1577,9 @@
             currentPage = 1;
             
             showToast('Đã xóa tất cả bộ lọc');
+            
+            // Auto-close sidebar on mobile after clearing
+            closeSidebarIfMobile();
         }
 
         // Enhanced Print function with professional formatting
@@ -1666,7 +1667,7 @@
             return date.toLocaleDateString('vi-VN');
         }
 
-        // Render all filtered data for printing (without pagination)
+        // Render all filtered data for printing (without pagination) (edited: removed signature)
         function renderAllDataForPrint() {
             const tableBody = document.getElementById('tableBody');
             
@@ -1692,7 +1693,7 @@
                 const clusterHeaderRow = document.createElement('tr');
                 clusterHeaderRow.className = 'cluster-header';
                 clusterHeaderRow.innerHTML = `
-                    <td colspan="9">${cluster.clusterName}</td>
+                    <td colspan="10">${cluster.clusterName}</td>
                 `;
                 tableBody.appendChild(clusterHeaderRow);
 
@@ -1701,7 +1702,7 @@
                         const positionHeaderRow = document.createElement('tr');
                         positionHeaderRow.className = 'position-header';
                         positionHeaderRow.innerHTML = `
-                            <td colspan="9">${position.positionName}</td>
+                            <td colspan="10">${position.positionName}</td>
                         `;
                         tableBody.appendChild(positionHeaderRow);
                     }
@@ -1719,6 +1720,7 @@
                             <td>${item['Định mức'] || ''}</td>
                             <td>${item['Thời gian'] || ''}</td>
                             <td><span class="tag-nhansu">${item['Nhân sự'] || ''}</span></td>
+                            <td>${item['Cập nhật thông số'] || ''}</td>
                             <td>${item['Ghi chú'] || ''}</td>
                         `;
                         tableBody.appendChild(row);
@@ -1726,9 +1728,6 @@
                     });
                 });
             });
-            
-            // Show signature section for printing
-            document.getElementById('signatureSection').style.display = 'grid';
         }
 
         // Export data to CSV
@@ -1741,7 +1740,7 @@
             let csv = [];
             
             // Add headers
-            const headers = ['STT', 'RTG', 'Nội dung công việc', 'Phương pháp', 'Biện pháp kt', 'Định mức', 'Thời gian', 'Nhân sự', 'Ghi chú'];
+            const headers = ['STT', 'RTG', 'Nội dung công việc', 'Phương pháp', 'Biện pháp kt', 'Định mức', 'Thời gian', 'Nhân sự', 'Cập nhật thông số', 'Ghi chú'];
             csv.push(headers.map(h => '"' + h + '"').join(','));
             
             // Get current search term to apply if exists
@@ -1792,6 +1791,7 @@
                             '"' + (item['Định mức'] || '') + '"',
                             '"' + (item['Thời gian'] || '') + '"',
                             '"' + (item['Nhân sự'] || '') + '"',
+                            '"' + (item['Cập nhật thông số'] || '') + '"',
                             '"' + (item['Ghi chú'] || '') + '"'
                         ];
                         csv.push(rowData.join(','));
@@ -1827,6 +1827,9 @@
             }
             
             showToast(`Đã xuất ${dataToExport.length} bản ghi ra file Excel`);
+            
+            // Auto-close sidebar on mobile after export
+            closeSidebarIfMobile();
         }
 
         // Set date range by period selection
